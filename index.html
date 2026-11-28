@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Volta — Votre logo en 360°</title>
+<style>
+:root{--bg:#fff;--fg:#000;--mut:#6e6e73;--card:#f5f5f7;--line:#d2d2d7;--on:#000;--onfg:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#000;--fg:#f5f5f7;--mut:#86868b;--card:#1c1c1e;--line:#38383a;--on:#f5f5f7;--onfg:#000;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#000;--fg:#f5f5f7;--mut:#86868b;--card:#1c1c1e;--line:#38383a;--on:#f5f5f7;--onfg:#000;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+nav{max-width:1100px;margin:0 auto;padding:18px 20px 0;display:flex;align-items:center}
+.brand{display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none;font-weight:600;font-size:20px;letter-spacing:-.02em}
+header{text-align:center;padding:32px 20px 28px}
+h1{font-size:clamp(34px,6vw,64px);letter-spacing:-.03em;margin:0;font-weight:700;line-height:1.05}
+header p{color:var(--mut);font-size:clamp(16px,2vw,21px);margin:14px auto 0;max-width:560px}
+main{max-width:1100px;margin:0 auto;padding:0 20px 64px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(280px,1fr);gap:24px;align-items:start}
+@media(max-width:820px){main{grid-template-columns:1fr}}
+#stage{position:relative;aspect-ratio:1;border-radius:28px;overflow:hidden;background:#000;border:1px solid var(--line);transition:background .3s}
+#stage canvas{width:100%;height:100%;display:block}
+#hint{position:absolute;inset:auto 0 14px;text-align:center;font-size:13px;color:#86868b;pointer-events:none}
+#stage.drag{outline:3px solid var(--on);outline-offset:-3px}
+.panel{background:var(--card);border-radius:28px;padding:24px;display:flex;flex-direction:column;gap:22px}
+.row label,.lab{display:flex;justify-content:space-between;font-size:13px;font-weight:600;color:var(--mut);text-transform:uppercase;letter-spacing:.06em;margin-bottom:10px}
+.lab output{color:var(--fg);text-transform:none;letter-spacing:0}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg button{font:inherit;font-size:14px;padding:8px 14px;border-radius:980px;border:1px solid var(--line);background:transparent;color:var(--fg);cursor:pointer;transition:.2s}
+.seg button.on{background:var(--on);color:var(--onfg);border-color:var(--on)}
+input[type=range]{width:100%;accent-color:var(--on);height:28px;margin:0}
+.btn{font:inherit;font-size:16px;font-weight:500;padding:13px 20px;border-radius:980px;border:0;background:var(--on);color:var(--onfg);cursor:pointer;text-align:center;display:block;width:100%}
+.btn.sec{background:transparent;color:var(--fg);border:1px solid var(--line)}
+.btn:disabled{opacity:.4;cursor:wait}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.chk{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:500;cursor:pointer}
+[hidden]{display:none!important}
+footer{max-width:1100px;margin:0 auto;padding:28px 20px 40px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;font-size:13px;color:var(--mut)}
+footer nav{padding:0;display:flex;flex-wrap:wrap;gap:8px 20px}
+footer a,.legal a{color:inherit}
+.legal{max-width:760px;margin:0 auto;padding:32px 20px 56px;line-height:1.65;font-size:16px}
+.legal h1{font-size:clamp(30px,5vw,44px);margin:0 0 8px}
+.legal h2{font-size:20px;margin:32px 0 8px;letter-spacing:-.01em}
+.legal p,.legal li{color:var(--mut)}
+.legal strong{color:var(--fg)}
+.legal mark{background:var(--card);color:var(--fg);padding:1px 6px;border-radius:6px;border:1px dashed var(--mut)}
+.chk input{width:18px;height:18px;margin:0;accent-color:var(--on)}
+#st{font-size:13px;color:var(--mut);min-height:18px;text-align:center}
+</style>
+</head>
+<body>
+<nav><a class="brand" href="#"><svg width="28" height="28" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="16" cy="16" r="4" fill="currentColor" stroke="none"/><ellipse cx="16" cy="16" rx="13" ry="5.5"/><ellipse cx="16" cy="16" rx="5.5" ry="13"/></svg><span>Volta</span></a></nav>
+<header>
+<h1>Votre logo.<br>En 360°.</h1>
+<p>Importez un SVG transparent, choisissez la matière, et exportez la rotation en GIF ou en vidéo.</p>
+</header>
+<main>
+<div id="stage"><div id="hint">Glissez votre SVG ici</div></div>
+<div class="panel">
+<div>
+<label class="btn" style="cursor:pointer">Importer un logo SVG<input id="file" type="file" accept=".svg,image/svg+xml" hidden></label>
+<button class="btn sec" id="demo" style="margin-top:10px">Logo de démonstration</button>
+</div>
+<div><div class="lab">Matériau</div><div class="seg" id="mats"></div></div>
+<div><div class="lab"><span>Épaisseur</span><output id="o1"></output></div><input id="depth" type="range" min="0.02" max="0.8" step="0.01" value="0.25"></div>
+<div><div class="lab"><span>Taille</span><output id="o2"></output></div><input id="size" type="range" min="0.4" max="1.3" step="0.01" value="0.85"></div>
+<div><div class="lab"><span>Vitesse</span><output id="o3"></output></div><input id="speed" type="range" min="0.2" max="4" step="0.05" value="1"></div>
+<div><div class="lab">Fond</div><div class="seg" id="bgs"></div></div>
+<div><label class="chk"><input type="checkbox" id="cus">Reflets personnalisés</label>
+<div id="cusbox" style="display:none;flex-direction:column;gap:16px;margin-top:16px">
+<div><div class="lab"><span>Reflets</span><output id="o4"></output></div><input id="refl" type="range" min="0" max="3" step="0.05" value="1.7"></div>
+<div><div class="lab"><span>Brillance</span><output id="o5"></output></div><input id="gloss" type="range" min="0" max="1" step="0.01" value="1"></div>
+</div></div>
+<div class="two"><button class="btn" id="gif">Export GIF</button><button class="btn" id="mp4">Export MP4</button></div>
+<div id="st"></div>
+</div>
+</main>
+<section class="legal" id="mentions-legales" hidden>
+<h1>Mentions légales</h1><p>Dernière mise à jour : 28 novembre 2026.</p>
+<h2>Éditeur du site</h2>
+<p>Volta est un outil créé et édité par <strong>LOCO Clothings</strong> — <a href="https://lococlothings.com" rel="noopener">lococlothings.com</a>.<br>Pour toute question, contactez-nous via le site.</p>
+<h2>Hébergeur</h2>
+<p>GitHub, Inc. (GitHub Pages), 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis — <a href="https://github.com" rel="noopener">github.com</a>.</p>
+<h2>Objet du site</h2>
+<p>Volta est un outil gratuit permettant d’animer un logo au format SVG en rotation à 360° et d’exporter le résultat en GIF ou en vidéo.</p>
+<h2>Propriété intellectuelle</h2>
+<p>Le site, son nom, son interface et son code sont protégés par le droit d’auteur. Toute reproduction non autorisée est interdite, sauf exceptions prévues par la loi. Les logos importés et les fichiers exportés restent la propriété de leur titulaire : l’éditeur ne revendique aucun droit dessus.</p>
+<h2>Bibliothèques tierces</h2>
+<p>Le site utilise la bibliothèque open source <strong>three.js</strong> (licence MIT), chargée depuis le réseau de diffusion jsDelivr.</p>
+<h2>Responsabilité</h2>
+<p>L’outil est fourni « en l’état », sans garantie de disponibilité ni d’adaptation à un usage particulier. L’éditeur ne peut être tenu responsable des dommages liés à son utilisation, dans les limites permises par la loi.</p>
+<h2>Droit applicable</h2>
+<p>Le site est soumis au droit français. En cas de litige, et à défaut de règlement amiable, les tribunaux français sont compétents.</p>
+</section>
+<section class="legal" id="confidentialite" hidden>
+<h1>Politique de confidentialité</h1><p>Dernière mise à jour : 28 novembre 2026.</p>
+<h2>En bref</h2>
+<p><strong>Volta ne collecte aucune donnée personnelle.</strong> Votre logo est lu et transformé uniquement dans votre navigateur ; il n’est jamais envoyé à un serveur. Les exports GIF et vidéo sont générés sur votre appareil.</p>
+<h2>Responsable du traitement</h2>
+<p><strong>LOCO Clothings</strong> — <a href="https://lococlothings.com" rel="noopener">lococlothings.com</a> (voir les mentions légales).</p>
+<h2>Données traitées techniquement par des tiers</h2>
+<p>Pour afficher le site, votre navigateur contacte des services tiers qui peuvent enregistrer des données techniques, notamment votre adresse IP et des informations de connexion :</p>
+<ul><li><strong>GitHub Pages</strong> (hébergement du site) ;</li><li><strong>jsDelivr</strong> (diffusion des bibliothèques JavaScript).</li></ul>
+<p>Ces traitements sont nécessaires au fonctionnement et à la sécurité du service (intérêt légitime, art. 6.1.f du RGPD). L’éditeur n’y a pas accès et ne les exploite pas. Leurs politiques de confidentialité respectives s’appliquent. Certains de ces prestataires peuvent être situés hors de l’Union européenne, notamment aux États-Unis ; ils indiquent encadrer ces transferts par des garanties appropriées.</p>
+<h2>Conservation</h2>
+<p>L’éditeur ne conserve aucune donnée vous concernant.</p>
+<h2>Vos droits</h2>
+<p>Vous disposez des droits d’accès, de rectification, d’effacement, d’opposition, de limitation et de portabilité prévus par le RGPD et la loi Informatique et Libertés. Pour les exercer, contactez LOCO Clothings via <a href="https://lococlothings.com" rel="noopener">lococlothings.com</a>. Vous pouvez aussi introduire une réclamation auprès de la <a href="https://www.cnil.fr" rel="noopener">CNIL</a>.</p>
+<h2>Modifications</h2>
+<p>Cette politique peut évoluer ; la date de mise à jour figure en haut de page.</p>
+</section>
+<section class="legal" id="cookies" hidden>
+<h1>Cookies et traceurs</h1><p>Dernière mise à jour : 28 novembre 2026.</p>
+<p><strong>Volta n’utilise aucun cookie</strong> et ne stocke aucune information dans votre navigateur (ni cookie, ni stockage local). Il n’y a ni mesure d’audience, ni publicité, ni traceur de réseau social.</p>
+<p>Aucun consentement n’est donc requis, et aucun bandeau de cookies n’est affiché. Si des outils de mesure ou des services tiers étaient ajoutés un jour, cette page serait mise à jour et votre accord serait demandé avant tout dépôt de traceur.</p>
+</section>
+<section class="legal" id="cgu" hidden>
+<h1>Conditions d’utilisation</h1><p>Dernière mise à jour : 28 novembre 2026.</p>
+<h2>Accès au service</h2>
+<p>Volta est gratuit et accessible à tout moment, sans compte. L’éditeur peut le modifier, le suspendre ou l’arrêter sans préavis.</p>
+<h2>Votre contenu</h2>
+<p>Vous ne devez importer que des logos dont vous détenez les droits, ou pour lesquels vous avez l’autorisation de l’ayant droit. Vous êtes seul·e responsable de l’utilisation des contenus que vous importez et des fichiers que vous exportez. L’import de contenu illicite ou portant atteinte aux droits de tiers est interdit.</p>
+<h2>Utilisation des exports</h2>
+<p>Les fichiers générés vous appartiennent, dans la mesure où vous détenez les droits sur le logo d’origine. L’éditeur n’exige aucune mention ni licence particulière.</p>
+<h2>Garanties et responsabilité</h2>
+<p>Le service est fourni sans garantie de résultat. Les exports peuvent varier selon votre navigateur et votre appareil. La responsabilité de l’éditeur est limitée dans les conditions permises par la loi.</p>
+<h2>Droit applicable</h2>
+<p>Ces conditions sont régies par le droit français.</p>
+</section>
+<footer><span>© 2026 Volta — un outil <a href="https://lococlothings.com" rel="noopener">LOCO Clothings</a></span><nav><a href="#mentions-legales">Mentions légales</a><a href="#confidentialite">Confidentialité</a><a href="#cookies">Cookies</a><a href="#cgu">Conditions d’utilisation</a></nav></footer>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/SVGLoader.js"></script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var S={mat:"chrome",depth:.25,size:.85,speed:1,bg:"#000000",custom:false,refl:1.7,gloss:1};
+var stage=$("stage"),st=$("st");
+var renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});
+renderer.outputEncoding=THREE.sRGBEncoding;renderer.toneMapping=THREE.ACESFilmicToneMapping;
+stage.insertBefore(renderer.domElement,stage.firstChild);
+var scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(35,1,.1,50);camera.position.z=4;
+var sizer=new THREE.Group(),pivot=new THREE.Group(),logo=new THREE.Group(),inner=new THREE.Group();
+scene.add(sizer);sizer.add(pivot);pivot.add(logo);logo.add(inner);
+var dl=new THREE.DirectionalLight(0xffffff,.5);dl.position.set(2,3,4);scene.add(dl);
+
+(function env(){
+var c=document.createElement("canvas");c.width=1024;c.height=512;var g=c.getContext("2d");
+var gr=g.createLinearGradient(0,0,0,512);gr.addColorStop(0,"#ffffff");gr.addColorStop(.4,"#bdbdbd");gr.addColorStop(.5,"#1c1c1c");gr.addColorStop(1,"#000000");
+g.fillStyle=gr;g.fillRect(0,0,1024,512);
+[[130,300],[560,340],[900,230]].forEach(function(r){var x=r[0]-r[1]/2,h=g.createLinearGradient(x,0,x+r[1],0);h.addColorStop(0,"rgba(255,255,255,0)");h.addColorStop(.18,"rgba(255,255,255,1)");h.addColorStop(.82,"rgba(255,255,255,1)");h.addColorStop(1,"rgba(255,255,255,0)");g.fillStyle=h;g.fillRect(x,110,r[1],260)});
+var t=new THREE.CanvasTexture(c);t.mapping=THREE.EquirectangularReflectionMapping;t.encoding=THREE.sRGBEncoding;
+scene.environment=new THREE.PMREMGenerator(renderer).fromEquirectangular(t).texture;
+})();
+
+var conc=(function(){var c=document.createElement("canvas");c.width=c.height=256;var g=c.getContext("2d");
+g.fillStyle="#8c8c8c";g.fillRect(0,0,256,256);
+for(var i=0;i<9000;i++){var v=70+Math.random()*130|0;g.fillStyle="rgba("+v+","+v+","+v+",.55)";g.fillRect(Math.random()*256,Math.random()*256,1+Math.random()*3,1+Math.random()*3)}
+var t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;return t})();
+
+var MATS={
+chrome:["Chrome",{color:0xffffff,metalness:1,roughness:.04}],
+or:["Or",{color:0xffc85a,metalness:1,roughness:.16}],
+argent:["Acier brossé",{color:0xcfcfcf,metalness:1,roughness:.38}],
+cuivre:["Cuivre",{color:0xe9906a,metalness:1,roughness:.2}],
+beton:["Béton",{color:0xffffff,metalness:0,roughness:.95}],
+onyx:["Onyx",{color:0x0a0a0a,metalness:.3,roughness:.12}],
+blanc:["Céramique",{color:0xf4f4f4,metalness:0,roughness:.22}]
+};
+var mesh=null,dim=1,shapes=[];
+
+function look(p){var b=MATS[S.mat][1];p.envMapIntensity=S.custom?S.refl:1.7;p.roughness=S.custom?Math.min(1,b.roughness+(1-S.gloss)*.6):b.roughness}
+function mkMat(){
+var p=Object.assign({side:THREE.DoubleSide,envMapIntensity:1.7},MATS[S.mat][1]);
+if(S.mat==="beton"){p.map=conc;p.bumpMap=conc;p.bumpScale=2;conc.repeat.set(4/dim,4/dim)}
+look(p);return new THREE.MeshStandardMaterial(p);
+}
+function setMat(){if(mesh){mesh.material.dispose();mesh.material=mkMat()}}
+
+function rebuild(){
+if(!shapes.length)return;
+if(mesh){mesh.geometry.dispose();inner.remove(mesh)}
+var d=Math.max(S.depth*dim*.5,dim*.004),b=Math.min(dim*.006,d*.15);
+var geo=new THREE.ExtrudeGeometry(shapes,{depth:d,bevelEnabled:true,bevelThickness:b,bevelSize:b,bevelSegments:3,curveSegments:18});
+geo.computeBoundingBox();var bb=geo.boundingBox,c=new THREE.Vector3();bb.getCenter(c);
+var s=2/Math.max(bb.max.x-bb.min.x,bb.max.y-bb.min.y);
+mesh=new THREE.Mesh(geo,mkMat());inner.add(mesh);inner.position.copy(c).negate();logo.scale.set(s,-s,s);
+}
+
+function loadSVG(txt){
+try{
+var data=new THREE.SVGLoader().parse(txt),sh=[];
+data.paths.forEach(function(p){var f=p.userData&&p.userData.style&&p.userData.style.fill;if(f==="none")return;THREE.SVGLoader.createShapes(p).forEach(function(x){sh.push(x)})});
+if(!sh.length)throw 0;
+var g=new THREE.ShapeGeometry(sh);g.computeBoundingBox();var z=g.boundingBox;
+dim=Math.max(z.max.x-z.min.x,z.max.y-z.min.y)||1;g.dispose();shapes=sh;rebuild();$("hint").style.display="none";st.textContent="";
+}catch(e){st.textContent="SVG illisible : utilisez des formes remplies (pas de simples contours)."}
+}
+var DEMO='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><path d="M100 10L190 100L100 190L10 100Z M100 55L55 100L100 145L145 100Z"/><path d="M100 80L120 100L100 120L80 100Z"/></svg>';
+$("demo").onclick=function(){loadSVG(DEMO)};
+function readFile(f){if(f)f.text().then(loadSVG)}
+$("file").onchange=function(e){readFile(e.target.files[0])};
+stage.addEventListener("dragover",function(e){e.preventDefault();stage.classList.add("drag")});
+stage.addEventListener("dragleave",function(){stage.classList.remove("drag")});
+stage.addEventListener("drop",function(e){e.preventDefault();stage.classList.remove("drag");readFile(e.dataTransfer.files[0])});
+
+function seg(id,items,cur,fn){var el=$(id);items.forEach(function(it){var b=document.createElement("button");b.textContent=it[1];if(it[0]===cur)b.className="on";
+b.onclick=function(){[].forEach.call(el.children,function(x){x.className=""});b.className="on";fn(it[0])};el.appendChild(b)})}
+seg("mats",Object.keys(MATS).map(function(k){return[k,MATS[k][0]]}),S.mat,function(k){S.mat=k;setMat()});
+seg("bgs",[["#000000","Noir"],["#ffffff","Blanc"],["#1c1c1e","Graphite"],["transparent","Transparent"]],S.bg,function(c){S.bg=c;bg()});
+function bg(){var tr=S.bg==="transparent";stage.style.background=tr?"repeating-conic-gradient(#2c2c2e 0 25%,#3a3a3c 0 50%) 0 0/24px 24px":S.bg;renderer.setClearColor(tr?0x000000:S.bg,tr?0:1);$("mp4").textContent=tr?"Export WebM":"Export MP4";$("hint").style.color=S.bg==="#ffffff"?"#6e6e73":"#86868b"}
+function out(){$("o1").textContent=Math.round(S.depth/.8*100)+" %";$("o2").textContent=Math.round(S.size*100)+" %";$("o3").textContent="×"+S.speed.toFixed(2);$("o4").textContent=Math.round(S.refl/1.7*100)+" %";$("o5").textContent=Math.round(S.gloss*100)+" %"}
+var t0;
+$("depth").oninput=function(e){S.depth=+e.target.value;out();clearTimeout(t0);t0=setTimeout(rebuild,30)};
+$("size").oninput=function(e){S.size=+e.target.value;sizer.scale.setScalar(S.size);out()};
+$("speed").oninput=function(e){S.speed=+e.target.value;out()};
+function lk(){if(mesh)look(mesh.material)}
+$("cus").onchange=function(e){S.custom=e.target.checked;$("cusbox").style.display=S.custom?"flex":"none";lk()};
+$("refl").oninput=function(e){S.refl=+e.target.value;out();lk()};
+$("gloss").oninput=function(e){S.gloss=+e.target.value;out();lk()};
+sizer.scale.setScalar(S.size);bg();out();
+
+var busy=false,expStart=null,expPer=4,ang=0,last=null;
+function fit(){var w=stage.clientWidth;if(!w)return;renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));renderer.setSize(w,w,false)}
+new ResizeObserver(function(){if(!busy)fit()}).observe(stage);fit();
+function loop(now){
+requestAnimationFrame(loop);
+var dt=last===null?0:Math.min(now-last,100)/1000;last=now;
+var a;
+if(expStart!==null){a=((now-expStart)/1000/expPer)*Math.PI*2}
+else{ang+=dt*Math.PI*2*S.speed/4;a=ang}
+pivot.rotation.y=a;renderer.render(scene,camera);
+}
+requestAnimationFrame(loop);
+
+function lock(v){busy=v;$("gif").disabled=$("mp4").disabled=v}
+function save(blob,name){
+return blob.arrayBuffer().then(function(buf){
+var data=new Uint8Array(buf);
+var cl=window.claude&&window.claude.use?window.claude.use("downloads"):Promise.resolve(null);
+return cl.then(function(d){
+if(d)return d.save({filename:name,data:data});
+var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;a.click();
+}).catch(function(e){if(!e||e.code!=="declined")st.textContent="Enregistrement impossible."});
+});
+}
+var BAYER=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5];
+function pal(){var p=new Uint8Array(768);for(var r=0;r<6;r++)for(var g=0;g<7;g++)for(var b=0;b<6;b++){var i=(r*42+g*6+b)*3;p[i]=r*51;p[i+1]=g*42.5;p[i+2]=b*51}return p}
+function quant(px,w,h){
+var o=new Uint8Array(w*h);
+for(var y=0;y<h;y++)for(var x=0;x<w;x++){
+var k=y*w+x,t=BAYER[(y&3)*4+(x&3)]/16-.5;
+if(px[k*4+3]<128){o[k]=255;continue}
+var r=Math.min(5,Math.max(0,Math.round(px[k*4]/255*5+t*.9)));
+var g=Math.min(6,Math.max(0,Math.round(px[k*4+1]/255*6+t*.9)));
+var b=Math.min(5,Math.max(0,Math.round(px[k*4+2]/255*5+t*.9)));
+o[k]=r*42+g*6+b}
+return o}
+function lzw(idx){
+var out=[],bits=0,cur=0,size=9,next=258,dict=new Map();
+function emit(c){cur|=c<<bits;bits+=size;while(bits>=8){out.push(cur&255);cur>>=8;bits-=8}}
+emit(256);var p=idx[0];
+for(var i=1;i<idx.length;i++){var c=idx[i],k=(p<<8)|c;
+if(dict.has(k)){p=dict.get(k)}else{
+emit(p);
+if(next<4096){dict.set(k,next++);if(next>(1<<size)&&size<12)size++}
+else{emit(256);dict.clear();size=9;next=258}
+p=c}}
+emit(p);emit(257);if(bits>0)out.push(cur&255);
+return out}
+function le(n){return[n&255,n>>8&255]}
+function encodeGIF(frames,w,h,delay){
+var parts=[],hd=[71,73,70,56,57,97].concat(le(w),le(h),[247,0,0]);
+parts.push(new Uint8Array(hd),pal(),new Uint8Array([33,255,11,78,69,84,83,67,65,80,69,50,46,48,3,1,0,0,0]));
+frames.forEach(function(f){
+var tr=S.bg==="transparent";
+parts.push(new Uint8Array([33,249,4,tr?9:4].concat(le(delay),[tr?255:0,0,44,0,0,0,0],le(w),le(h),[0,8])));
+var d=lzw(f),blk=[];
+for(var i=0;i<d.length;i+=255){var s=d.slice(i,i+255);blk.push(s.length);for(var j=0;j<s.length;j++)blk.push(s[j])}
+blk.push(0);parts.push(new Uint8Array(blk))});
+parts.push(new Uint8Array([59]));
+return new Blob(parts,{type:"image/gif"})}
+var nap=function(){return new Promise(function(r){setTimeout(r,0)})};
+
+$("gif").onclick=async function(){
+if(!shapes.length){st.textContent="Importez d’abord un logo.";return}
+lock(true);var N=480,per=4/S.speed,n=Math.min(120,Math.max(24,Math.round(per*20))),delay=Math.round(per*100/n);
+try{
+renderer.setPixelRatio(1);renderer.setSize(N,N,false);
+var cv=document.createElement("canvas");cv.width=cv.height=N;var cx=cv.getContext("2d",{willReadFrequently:true}),fr=[];
+for(var i=0;i<n;i++){
+pivot.rotation.y=i/n*Math.PI*2;renderer.render(scene,camera);cx.clearRect(0,0,N,N);cx.drawImage(renderer.domElement,0,0);
+fr.push(quant(cx.getImageData(0,0,N,N).data,N,N));
+st.textContent="GIF : image "+(i+1)+" / "+n;await nap()}
+st.textContent="Encodage…";await nap();
+await save(encodeGIF(fr,N,N,Math.max(2,delay)),"logo-360.gif");st.textContent="GIF prêt.";
+}catch(e){st.textContent="Échec de l’export GIF."}
+fit();lock(false)};
+
+$("mp4").onclick=async function(){
+if(!shapes.length){st.textContent="Importez d’abord un logo.";return}
+if(!window.MediaRecorder){st.textContent="Export vidéo non pris en charge par ce navigateur.";return}
+var trv=S.bg==="transparent";
+var types=trv?["video/webm;codecs=vp9","video/webm;codecs=vp8","video/webm"]:["video/mp4;codecs=avc1","video/mp4","video/webm;codecs=vp9","video/webm"];
+var mime=types.filter(function(t){return MediaRecorder.isTypeSupported(t)})[0];
+if(!mime){st.textContent="Aucun format vidéo disponible.";return}
+lock(true);
+try{
+renderer.setPixelRatio(1);renderer.setSize(1080,1080,false);
+var per=4/S.speed,loops=Math.max(1,Math.round(4/per)),dur=per*loops*1000;expPer=per;
+var rec=new MediaRecorder(renderer.domElement.captureStream(60),{mimeType:mime,videoBitsPerSecond:14e6}),ch=[];
+rec.ondataavailable=function(e){if(e.data.size)ch.push(e.data)};
+var stopped=new Promise(function(r){rec.onstop=r});
+expStart=performance.now();rec.start();
+var iv=setInterval(function(){st.textContent="Enregistrement… "+Math.min(100,Math.round((performance.now()-expStart)/dur*100))+" %"},200);
+await new Promise(function(r){setTimeout(r,dur)});
+rec.stop();await stopped;clearInterval(iv);expStart=null;
+var ext=mime.indexOf("mp4")>-1?"mp4":"webm";
+await save(new Blob(ch,{type:mime.split(";")[0]}),"logo-360."+ext);
+st.textContent=trv?"WebM transparent prêt (le MP4 ne gère pas la transparence).":ext==="mp4"?"MP4 prêt.":"Ce navigateur produit du WebM (MP4 indisponible).";
+}catch(e){expStart=null;st.textContent="Échec de l’export vidéo."}
+fit();lock(false)};
+
+loadSVG(DEMO);
+})();
+</script>
+<script>
+(function(){var ids=["mentions-legales","confidentialite","cookies","cgu"];
+function r(){var h=location.hash.slice(1),on=ids.indexOf(h)>-1;
+document.querySelector("header").hidden=on;document.querySelector("main").hidden=on;
+ids.forEach(function(i){document.getElementById(i).hidden=i!==h});window.scrollTo(0,0)}
+addEventListener("hashchange",r);r()})();
+</script>
+</body>
+</html>
