@@ -20,10 +20,10 @@ Just import, customize and export.
 Turn flat SVG logos into fully extruded 3D objects. Adjust the depth, size and rotation speed to get the perfect result.
 
 ### Materials
-Choose from seven carefully selected materials:
+Choose from seven different materials:
 
 - **Chrome** — A polished, reflective metallic finish.
-- **Gold** — A warm, luxurious metallic appearance.
+- **Gold** — A warm metallic appearance.
 - **Brushed Steel** — A subtle industrial finish.
 - **Copper** — A distinctive copper metallic look.
 - **Concrete** — A raw, textured matte surface.
@@ -72,7 +72,7 @@ Your designs stay yours.
 Volta processes your SVG files directly in your browser. Your logos are never uploaded to a remote server.
 
 - No account required.
-- No file uploads to external servers.
+- No logo uploads to external servers.
 - No analytics.
 - No advertising trackers.
 - No cookies.
@@ -89,28 +89,6 @@ Volta is built using lightweight web technologies:
 - CSS3
 - JavaScript
 - [Three.js](https://threejs.org/)
-
-No backend, installation or build process required.
-
----
-
-## Getting Started
-
-Volta runs directly in your web browser.
-
-Simply open the application, import an SVG logo and start creating.
-
-### Self-hosting
-
-You can also host your own instance using GitHub Pages:
-
-1. Fork this repository.
-2. Open your repository settings.
-3. Navigate to **Pages**.
-4. Select your deployment branch and root directory.
-5. Save your settings.
-
-Your instance will be available through your GitHub Pages URL once deployment is complete.
 
 ---
 
